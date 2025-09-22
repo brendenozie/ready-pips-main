@@ -66,44 +66,44 @@ export default function DashboardPage() {
   const [selectedSymbol, setSelectedSymbol] = useState("FX:EURUSD");
   const [redirectAttempted, setRedirectAttempted] = useState(false);
   const router = useRouter();
-  const { user, loading: authLoading } = useAuth();
+  // const { user, loading: authLoading } = useAuth();
 
-  useEffect(() => {
+  // useEffect(() => {
     console.log("🔄 Dashboard useEffect triggered");
-    console.log("👤 User state:", user);
-    console.log("⏳ Auth loading:", authLoading);
+    // console.log("👤 User state:", user);
+    // console.log("⏳ Auth loading:", authLoading);
     console.log("🔄 Redirect attempted:", redirectAttempted);
 
-    if (authLoading) {
-      console.log("⏳ Still loading auth, waiting...");
-      return;
-    }
+    // if (authLoading) {
+    //   console.log("⏳ Still loading auth, waiting...");
+    //   return;
+    // }
 
-    if (!user && !redirectAttempted) {
-      console.log("❌ No user found, redirecting to login");
-      setRedirectAttempted(true);
+    // if (!user && !redirectAttempted) {
+    //   console.log("❌ No user found, redirecting to login");
+    //   setRedirectAttempted(true);
 
-      // Use router.push first, then fallback to window.location
-      router.push("/login");
+    //   // Use router.push first, then fallback to window.location
+    //   router.push("/login");
 
-      // Fallback redirect after a short delay
-      setTimeout(() => {
-        if (window.location.pathname !== "/login") {
-          console.log("🔄 Fallback redirect to login");
-          window.location.href = "/login";
-        }
-      }, 2000);
+    //   // Fallback redirect after a short delay
+    //   setTimeout(() => {
+    //     if (window.location.pathname !== "/login") {
+    //       console.log("🔄 Fallback redirect to login");
+    //       window.location.href = "/login";
+    //     }
+    //   }, 2000);
 
-      return;
-    }
+    //   return;
+    // }
 
-    if (user) {
-      // Redirect authenticated users to signals page
-      console.log("✅ User authenticated, redirecting to signals");
-      router.push("/signals");
-      return;
-    }
-  }, [user, authLoading, redirectAttempted, router]);
+  //   if (user) {
+  //     // Redirect authenticated users to signals page
+  //     console.log("✅ User authenticated, redirecting to signals");
+  //     router.push("/signals");
+  //     return;
+  //   }
+  // }, [user, authLoading, redirectAttempted, router]);
 
   const fetchDashboardData = async () => {
     try {
@@ -184,52 +184,52 @@ export default function DashboardPage() {
   };
 
   // Show loading state while auth is being checked
-  if (authLoading) {
-    return (
-      <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-8 h-8 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600 dark:text-gray-400 mb-2">
-            Checking authentication...
-          </p>
-          <p className="text-sm text-gray-500 dark:text-gray-500">
-            Please wait
-          </p>
-        </div>
-      </div>
-    );
-  }
+  // if (authLoading) {
+  //   return (
+  //     <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
+  //       <div className="text-center">
+  //         <div className="w-8 h-8 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+  //         <p className="text-gray-600 dark:text-gray-400 mb-2">
+  //           Checking authentication...
+  //         </p>
+  //         <p className="text-sm text-gray-500 dark:text-gray-500">
+  //           Please wait
+  //         </p>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   // Show redirect state if no user and redirect was attempted
-  if (!user && redirectAttempted) {
-    return (
-      <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-8 h-8 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600 dark:text-gray-400 mb-2">
-            Redirecting to login...
-          </p>
-          <p className="text-sm text-gray-500 dark:text-gray-500 mb-4">
-            Please wait
-          </p>
+  // if (!user && redirectAttempted) {
+  //   return (
+  //     <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
+  //       <div className="text-center">
+  //         <div className="w-8 h-8 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+  //         <p className="text-gray-600 dark:text-gray-400 mb-2">
+  //           Redirecting to login...
+  //         </p>
+  //         <p className="text-sm text-gray-500 dark:text-gray-500 mb-4">
+  //           Please wait
+  //         </p>
 
-          {/* Manual redirect button as fallback */}
-          <button
-            onClick={() => {
-              localStorage.removeItem("token");
-              window.location.href = "/login";
-            }}
-            className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
-          >
-            Click here if not redirected automatically
-          </button>
-        </div>
-      </div>
-    );
-  }
+  //         {/* Manual redirect button as fallback */}
+  //         <button
+  //           onClick={() => {
+  //             localStorage.removeItem("token");
+  //             window.location.href = "/login";
+  //           }}
+  //           className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors"
+  //         >
+  //           Click here if not redirected automatically
+  //         </button>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   // Show main dashboard content
-  if (user) {
+  // if (user) {
     return (
       <div className="min-h-screen bg-white dark:bg-black">
         <Navigation />
@@ -238,7 +238,8 @@ export default function DashboardPage() {
           {/* Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              Welcome back, {user.firstName}!
+              {/* Welcome back, {user.firstName}! */}
+              Welcome back, TEST
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
               Your trading dashboard and signals overview
@@ -319,7 +320,7 @@ export default function DashboardPage() {
                     Plan:{" "}
                     <span className="font-medium text-gray-900 dark:text-white">
                       {data?.user?.subscriptionType ||
-                        user.subscriptionType ||
+                        // user.subscriptionType ||
                         "No Plan"}
                     </span>
                   </p>
@@ -333,7 +334,7 @@ export default function DashboardPage() {
                       }
                     >
                       {data?.user?.subscriptionStatus ||
-                        user.subscriptionStatus ||
+                        // user.subscriptionStatus ||
                         "Inactive"}
                     </Badge>
                   </div>
@@ -467,7 +468,7 @@ export default function DashboardPage() {
         </div>
       </div>
     );
-  }
+  // }
 
   // Fallback loading state
   return (
