@@ -62,12 +62,12 @@ export default function ChartsPage() {
   const [showSymbolSelector, setShowSymbolSelector] = useState(false);
 
   // Redirect if not authenticated
-  // useEffect(() => {
-  //   if (!user) {
-  //     router.push("/login");
-  //     return;
-  //   }
-  // }, [user, router]);
+  useEffect(() => {
+    if (!user) {
+      router.push("/login");
+      return;
+    }
+  }, [user, router]);
 
   // Fetch market data
   const fetchMarketData = async (symbol: string = currentSymbol) => {
@@ -101,11 +101,11 @@ export default function ChartsPage() {
 
   // Initial data fetch and periodic updates
   useEffect(() => {
-    // if (user) {
+    if (user) {
       fetchMarketData(currentSymbol);
       const interval = setInterval(() => fetchMarketData(currentSymbol), 30000); // Update every 30 seconds
       return () => clearInterval(interval);
-    // }
+    }
   }, [user, currentSymbol]);
 
   // Handle symbol selection
@@ -155,9 +155,9 @@ export default function ChartsPage() {
     }
   };
 
-  // if (!user) {
-  //   return null;
-  // }
+  if (!user) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">

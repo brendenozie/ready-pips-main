@@ -32,12 +32,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if email is verified
-    if (!user.emailVerified) {
-      return NextResponse.json(
-        { error: 'Please verify your email address before logging in. Check your inbox for a verification link.' },
-        { status: 401 }
-      );
-    }
+    // if (!user.emailVerified) {
+    //   return NextResponse.json(
+    //     { error: 'Please verify your email address before logging in. Check your inbox for a verification link.' },
+    //     { status: 401 }
+    //   );
+    // }
 
     // Generate token
     const token = generateToken(user._id!);
